@@ -1,23 +1,33 @@
+// index.js
+
 import "./style.css";
 
 import Todo from "./todo.js";
 import Project from "./project.js";
 
-const task = new Todo({
-  title: "Buy milk",
-  dueDate: "2026-10-28",
-  priority: "high",
-});
-
-const personal = new Project({ name: "Personal" });
-
-personal.todos.push(task);
-
-console.log(personal);
+import { projects, addProject, addTodo, deleteTodo, toggleComplete } from "./app.js";
 
 
 
-const deleteById = (arr, id) => {
-  return arr.filter((obj) => obj.id !== id);
-}; // return a new array with deleted object
+const uni = addProject({ name: "University" });
+const todo = addTodo(uni.id, { title: "Essay" });
+deleteTodo(uni.id, todo.id);
+console.log(uni.todos.length); // should be 0
+
+
+// const task = new Todo({
+//   title: "Buy milk",
+//   dueDate: "2026-10-28",
+//   priority: "high",
+// });
+
+// const personal = new Project({ name: "Personal" });
+
+// personal.todos.push(task);
+
+// console.log(personal);
+
+
+
+
 
