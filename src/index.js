@@ -7,12 +7,15 @@ import Project from "./project.js";
 
 import { projects, addProject, addTodo, deleteTodo, toggleComplete } from "./app.js";
 
+import renderProjects from "./dom.js"
+
 
 
 const uni = addProject({ name: "University" });
 const todo = addTodo(uni.id, { title: "Essay" });
 deleteTodo(uni.id, todo.id);
 console.log(uni.todos.length); // should be 0
+
 
 
 // const task = new Todo({
