@@ -41,4 +41,4 @@ function toggleComplete(projectId, todoId) {
   todo.completed = !todo.completed;
 }
 
-export { projects, addProject, addTodo, deleteTodo, toggleComplete };
+export { projects, addProject, addTodo, deleteTodo, getProjectById, toggleComplete };
