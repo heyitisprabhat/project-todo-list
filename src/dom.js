@@ -2,6 +2,8 @@
 
 import { projects, getProjectById } from "./app.js";
 
+let currentProjectId = null;
+
 const projectList = document.querySelector("#project-list");
 
 function renderProjects() {
@@ -12,6 +14,9 @@ function renderProjects() {
 
     const btn = document.createElement("button");
     btn.classList.add("project-item");
+    btn.dataset.id = project.id;
+
+    if (project.id === currentProjectId) btn.classList.add("active");
 
     const name = document.createElement("span");
     name.textContent = project.name;
@@ -29,6 +34,9 @@ function renderProjects() {
   });
 }
 
+const projectTitle = document.querySelector("#project-title");
+const projectMeta = document.querySelector("#project-meta");
+
 const todoList = document.querySelector("#todo-list");
 
 function renderTodos(projectId) {
@@ -37,12 +45,17 @@ function renderTodos(projectId) {
   const project = getProjectById(projectId);
   const todos = project.todos;
 
+  projectTitle.textContent = project.name;
+  projectMeta.textContent = `${todos.length} tasks`;
+
   todos.forEach((todo) => {
     const li = document.createElement("li");
+    li.classList.add("todo-item");
 
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.id = todo.id;
+    checkbox.checked = todo.completed;
 
     const label = document.createElement("label");
     label.htmlFor = todo.id;
@@ -66,5 +79,14 @@ function renderTodos(projectId) {
     todoList.appendChild(li);
   });
 }
+
+projectList.addEventListener("click", (event) => {
+  const item = event.target.closest(".project-item");
+  if (!item) return;
+
+  currentProjectId = item.dataset.id;
+  renderProjects();
+  renderTodos(currentProjectId);
+});
 
 export { renderProjects, renderTodos };
