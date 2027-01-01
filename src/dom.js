@@ -40,6 +40,8 @@ const projectMeta = document.querySelector("#project-meta");
 const todoList = document.querySelector("#todo-list");
 
 function renderTodos(projectId) {
+  currentProjectId = projectId;
+  
   todoList.textContent = "";
 
   const project = getProjectById(projectId);
